@@ -167,3 +167,13 @@ test('cleanup items which have same expiration timestamp', async t => {
 
 	t.is(map.size, 0);
 });
+
+test('reset currently processed item with a zero key', async t => {
+	const map = new Map([[0, {maxAge: Date.now() + 100, data: 'old'}]]);
+	mapAgeCleaner(map);
+
+	map.set(0, {maxAge: Date.now() + 1000, data: 'updated'});
+	await delay(200);
+
+	t.true(map.has(0));
+});
