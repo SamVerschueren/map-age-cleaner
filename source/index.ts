@@ -113,7 +113,7 @@ function mapAgeCleaner<K = any, V = Entry>(map: Map<K, V>, property = 'maxAge') 
 		const result = originalSet(key, value);
 
 		// If we are already processing a key and the key added is the current processed key, stop processing it
-		if (processingKey && processingKey === key) {
+		if (processingKey !== undefined && processingKey === key) {
 			reset();
 		}
 
